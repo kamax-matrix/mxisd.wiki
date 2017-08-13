@@ -1,4 +1,3 @@
-# HTTPS
 Curreny synapse implementation enforces HTTPS when talking to the identity server. It is therefore required to be implemented.
 This can be done either by mxisd directly (native mode) or using a reverse proxy in front of it (typical use case).
 
