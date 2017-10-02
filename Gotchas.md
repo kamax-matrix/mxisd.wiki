@@ -6,7 +6,7 @@ This is because the domain used is a public one that will give a public IP, forc
 
 iptables configuration:
 ```
-iptables -t nat -A POSTROUTING -s 1.2.3.4/5 -j SNAT --to-source=2.3.4.5
+iptables -t nat -A POSTROUTING -s 1.2.3.4/5 -j MASQUERADE
 ```
 Change `1.2.3.4/5` to your HS/IS subnet (or its IP with /32) and `2.3.4.5` to the router IP within the subnet.
 
