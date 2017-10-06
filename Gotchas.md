@@ -8,7 +8,7 @@ iptables configuration:
 ```
 iptables -t nat -A POSTROUTING -s 1.2.3.4/5 -j MASQUERADE
 ```
-Change `1.2.3.4/5` to your HS/IS subnet (or its IP with /32) and `2.3.4.5` to the router IP within the subnet.
+Change `1.2.3.4/5` to your HS/IS subnet (or its IP with /32).
 
 Others options to go around this:
 - Properly configure your firewall to handle NAT 
