@@ -1,7 +1,7 @@
 # Upgrade notes
 Unless listed below, it's always safe to upgrade to a release.
 
-## v1.3.x
+## v1.3.0
 v1.3.0 is not backward-compatible with any previous version.
 
 The following was changed:
