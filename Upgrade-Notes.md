@@ -9,6 +9,7 @@ The following was changed:
 - Spring boot command line options are no longer supported. If you want to specify another configuration filename, use `-c /path/to/whatever/file`
 - Removed support for Properties-like configuration
 - Removed support for variable substitution with `${...}`
+- The structure of the Sendgrid notification handler configuration has been changed to reflect the new unbind protection.
 
 To migrate your configuration, edit your configuration so
 - Any key which is not itself a value (like a 3PID type) and is made of `.` is turned into proper YAML.
