@@ -31,20 +31,20 @@ mxisd v1.3.0 will contain a lot of those privacy-protecting changes, the most no
 ## MSC1194, synapse and impacts on your privacy
 So why are we aggressively blocking a specific behaviour when we have always tried to be as invisible as possible and providing a better user experience? Because for the first time, your private data are actively at risk.
 
-It is important to clarify that MSC1194 is still an open MSC and under review, which means it is not ready, and we have given extensive feedback to it both on how it could be problematic for privacy and not mirroring the other actions where a clear, specific user consent is given. But all would still be well if MSC1194 was just a theoretical thing.
+It is important to clarify that MSC1194 is still open and under review, which means it is not ready, and we have given extensive feedback to it both on how it could be problematic for privacy and not mirroring the other actions where a clear, specific user consent is given. But all would still be well if MSC1194 was just a theoretical thing.
 
 Sadly, synapse has been implementing it with several arbitrary choices which directly lead to your personal identifiable data (Emails, phone numbers, Matrix ID) potentially leaked to an arbitrary 3rd party server which you did not choose, doe not have any control over, and without being informed of such transmission of data - synapse doesn't use the Identity server configured in your Matrix client ([the client has no mean to send it either](https://matrix.org/docs/spec/client_server/r0.4.0.html#post-matrix-client-r0-account-3pid-delete)) but picks its own.
 
-We have spent almost a year attempting to discuss this with the New Vector developers but without any success, while the MSC was constantly being de-prioritized regardless of our privacy concerns and illegality under European GDPR law. 
+We have spent almost a year attempting to discuss this with the New Vector developers but without any success, while the MSC was constantly being de-prioritized regardless of our privacy concerns and its illegality under European GDPR law.
 
 Given privacy is *de facto* not a priority for them, we have decided to take action by:
-- Actively blocking the endpoint, so data that you control cannot be controlled by a remote unknown entity
+- Actively blocking the endpoint, so data that you control cannot be altered by a remote unknown entity
 - Warn users about those potential privacy leaks by sending a notification to the 3PID address, if it is present in one of the Identity stores you have configured.
 
 ### How does it affect you?
 Concretely:
 - Upon attempting to remove a 3PID from your profile, synapse might send your personal data to an unknown 3rd party server. As a user, this is a leak of your personal and identifiable data **without your explicit and unambiguous consent**. As a system administrator, this leaves you open to GDPR law suits since you did not safeguard your user private data and potentially shared it with a remote server.
-- While there is nothing mxisd can directly do about synapse sending off data to potentially random servers, mxisd can at least take action if such a request is received: it will **inform** you so that you are **aware** of those attempts.
+- While there is nothing mxisd can directly do about synapse sending off data to potentially random servers, mxisd can at least take action if such a request is received: it will **inform** you so that you are **aware** of those attempts, block those attempts to prevent any abuse from malicious Homeserver owners.
 
 ### What can you do to help?
 We have opened [an issue on the synapse repo](https://github.com/matrix-org/synapse/issues/4540) and we would appreciate if you could show your support if privacy is important to you and do not want your private data to just be broadcast randomly.
