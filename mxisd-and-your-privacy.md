@@ -10,7 +10,7 @@ We set on to build mxisd as you know it today, a fully-fledged Identity Server f
 
 Over time, we have added more and more **control for users and administrators alike** allowing to choose if data is sent to the central Matrix.org server or not, use 3PIDs for authentication and discovery without adding them to the homeserver **ensuring Identity and Home servers are independent**, as required by the specification.
 
-We are also support of GDPR or similar legislation that finally take a stance from an end-user privacy point of view, instead of corporations and service providers. Users must be given the means and rights so their data is safe and private by default.
+We are also supporters of GDPR or similar legislation that finally take a stance from an end-user privacy point of view, instead of corporations and service providers. Users must be given the means and rights so their data is safe and private by default.
 
 ## Choices are never easy
 We also made hard choices, clearly **preferring privacy over convenience** by:
