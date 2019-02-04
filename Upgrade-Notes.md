@@ -10,7 +10,7 @@ The following was changed:
 - Removed support for Properties-like configuration
 - Removed support for variable substitution with `${...}`
 - The structure of the Sendgrid notification handler configuration has been changed to reflect the new unbind protection.
-- 3PID sessions have been revamped (See [#98](https://github.com/kamax-matrix/mxisd/issues/98)), including their config.
+- 3PID sessions have been revamped (See [#93](https://github.com/kamax-matrix/mxisd/issues/93)), including their config.
 - 3PID views have been equally revamped. There are no longer `local`, `localRemote` and `remote` views. `local` configuration namespace has been kept for backward compatibility but the two others do not do anything anymore.
 
 To migrate your configuration, edit your configuration so:
