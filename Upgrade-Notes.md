@@ -12,6 +12,7 @@ The following was changed:
 - The structure of the Sendgrid notification handler configuration has been changed to reflect the new unbind protection.
 - 3PID sessions have been revamped (See [#93](https://github.com/kamax-matrix/mxisd/issues/93)), including their config.
 - 3PID views have been equally revamped. There are no longer `local`, `localRemote` and `remote` views. `local` configuration namespace has been kept for backward compatibility but the two others do not do anything anymore.
+- 3PID notifications have been equally revamped and no longer have `local` or `remote` validations, while `local` config goes up one level.
 
 To migrate your configuration, edit your configuration so:
 ### Step 1
@@ -83,3 +84,30 @@ view:
       success: '/path/to/session/local/tokenSubmitSuccess-page.html'
       failure: '/path/to/session/local/tokenSubmitFailure-page.html'
 ```
+
+### Step 4
+Adapt 3PID notification templates to the distinction local/remote being removed.
+
+Example:
+```
+threepid:
+  medium:
+    <YOUR 3PID MEDIUM HERE>:
+      generators:
+        template:
+          session:
+            validation:
+              local: '/path/to/validate-local-template.eml'
+              remote: '/path/to/validate-remote-template.eml'
+```
+becomes
+```
+threepid:
+  medium:
+    <YOUR 3PID MEDIUM HERE>:
+      generators:
+        template:
+          session:
+            validation: '/path/to/validate-local-template.eml'
+```
+The `remote` key totally disappears and has no equivalent.
