@@ -89,7 +89,7 @@ view:
 Adapt 3PID notification templates to the distinction local/remote being removed.
 
 Example:
-```
+```yaml
 threepid:
   medium:
     <YOUR 3PID MEDIUM HERE>:
@@ -101,7 +101,7 @@ threepid:
               remote: '/path/to/validate-remote-template.eml'
 ```
 becomes
-```
+```yaml
 threepid:
   medium:
     <YOUR 3PID MEDIUM HERE>:
