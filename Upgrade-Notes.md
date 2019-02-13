@@ -18,6 +18,10 @@ To migrate your configuration, edit your configuration so:
 ### Step 1
 Any key which is not itself a value (like a 3PID type) and is made of `.` is turned into proper YAML.
 
+Proper YAML is:
+- 2 spaces per indentation. Not 4, and no tabs
+- Keys cannot be duplicated
+
 Example:
 ```yaml
 my.config.item: 'value'
@@ -29,7 +33,10 @@ my:
     item: 'value'
 ```
 
-Configuration keys needs to be properly grouped as well. The following is invalid:
+### Step 2
+Configuration keys needs to be properly grouped as well.
+
+Example:
 ```yaml
 my:
   config:
@@ -38,7 +45,7 @@ my:
   config:
     item2: 'value2
 ```
-Instead, use:
+becomes:
 ```yaml
 my:
   config:
@@ -46,7 +53,7 @@ my:
     item2: 'value2
 ```
 
-### Step 2
+### Step 3
 Placeholders now needs to be set to their intended value.
 
 Example:
@@ -64,7 +71,7 @@ server:
   name: 'example.org'
 ```
 
-### Step 3
+### Step 4
 Move anything under `view.session.local` up one level to `view.session`
 
 Example:
@@ -85,7 +92,7 @@ view:
       failure: '/path/to/session/local/tokenSubmitFailure-page.html'
 ```
 
-### Step 4
+### Step 5
 Adapt 3PID notification templates to the distinction local/remote being removed.
 
 Example:
