@@ -42,7 +42,7 @@ Given privacy is *de facto* not a priority for them, we have decided to take act
 - Warn users about those potential privacy leaks by sending a notification to the 3PID address, if it is present in one of the Identity stores you have configured.
 
 ### MSC1915
-The [MSC1915](matrix-org/matrix-doc#1915) is labeled as "an alternative proposal to [#1194](matrix-org/matrix-doc#1194)" when it is in fact just the same proposal, just rewriting. It does not taken into account the feedback given on the original MSC (feedback which has yet to receive any acknowledgement on the MSC itself).
+The [MSC1915](matrix-org/matrix-doc#1915) is labeled as "an alternative proposal to [#1194](matrix-org/matrix-doc#1194)" when it is in fact just the same proposal, just worded differently. It does not taken into account the feedback given on the original MSC (feedback which has yet to receive any acknowledgement on the MSC itself).
 
 The current implementation of it has lead to various reports of breakage but is also [illegal under GPDR](https://github.com/matrix-org/synapse/issues/4540) as your personal and identifiable data can go off to an arbitrary Identity server, which users never chose.
 
