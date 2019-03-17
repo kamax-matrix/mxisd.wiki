@@ -28,10 +28,10 @@ mxisd v1.3.0 will contain a lot of those privacy-protecting changes, the most no
 1. Opt-in to prompt users to publish their 3PID binding to the central server if those are considered remote, making any 3PID acceptable by default. Currently, this is opt-out.
 2. Aggressively block any 3PID unbind attempts from synapse given [MSC1194](https://github.com/matrix-org/matrix-doc/issues/1194) at the time of writing (1st Feb 2019).
 
-## MSC1194, synapse and impacts on your privacy
+## MSC1194/MSC1915, synapse and impacts on your privacy
 So why are we aggressively blocking a specific behaviour when we have always tried to be as invisible as possible and providing a better user experience? Because for the first time, your private data are actively at risk.
 
-It is important to clarify that MSC1194 is still open and under review, which means it is not ready, and we have given extensive feedback to it both on how it could be problematic for privacy and not mirroring the other actions where a clear, specific user consent is given. But all would still be well if MSC1194 was just a theoretical thing.
+It is important to clarify that MSC1194/MSC1915 is still open and under review, which means it is not ready, and we have given extensive feedback to it both on how it could be problematic for privacy and not mirroring the other actions where a clear, specific user consent is given. But all would still be well if MSC1194 was just a theoretical thing.
 
 Sadly, synapse has been implementing it with several arbitrary choices which directly lead to your personal identifiable data (Emails, phone numbers, Matrix ID) potentially leaked to an arbitrary 3rd party server which you did not choose, doe not have any control over, and without being informed of such transmission of data - synapse doesn't use the Identity server configured in your Matrix client ([the client has no mean to send it either](https://matrix.org/docs/spec/client_server/r0.4.0.html#post-matrix-client-r0-account-3pid-delete)) but picks its own.
 
@@ -40,6 +40,13 @@ We have spent almost a year attempting to discuss this with the New Vector devel
 Given privacy is *de facto* not a priority for them, we have decided to take action by:
 - Actively blocking the endpoint, so data that you control cannot be altered by a remote unknown entity
 - Warn users about those potential privacy leaks by sending a notification to the 3PID address, if it is present in one of the Identity stores you have configured.
+
+### MSC1915
+The [MSC1915](matrix-org/matrix-doc#1915) is labeled as "an alternative proposal to [#1194](matrix-org/matrix-doc#1194)" when it is in fact just the same proposal, just rewriting. It does not taken into account the feedback given on the original MSC (feedback which has yet to receive any acknowledgement on the MSC itself).
+
+The current implementation of it has lead to various reports of breakage but is also [illegal under GPDR](https://github.com/matrix-org/synapse/issues/4540) as your personal and identifiable data can go off to an arbitrary Identity server, which users never chose.
+
+To this day, despite our repeated feedback, comments and several discussions, nothing has been done by the Matrix.org administrators which also are the developers of synapse and Riot. The proposal is rewritten without taking care of the previous one and the reported issues up to now, and only seem to be about damage control rather than fixing existing problems.
 
 ### How does it affect you?
 Concretely:
