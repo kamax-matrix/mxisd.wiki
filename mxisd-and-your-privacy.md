@@ -53,6 +53,22 @@ Concretely:
 - Upon attempting to remove a 3PID from your profile, synapse might send your personal data to an unknown 3rd party server. As a user, this is a leak of your personal and identifiable data **without your explicit and unambiguous consent**. As a system administrator, this leaves you open to GDPR law suits since you did not safeguard your user private data and potentially shared it with a remote server.
 - While there is nothing mxisd can directly do about synapse sending off data to potentially random servers, mxisd can at least take action if such a request is received: it will **inform** you so that you are **aware** of those attempts, block those attempts to prevent any abuse from malicious Homeserver owners.
 
+### You don't care about this and just need 3PID removal to work in clients/servers that do not respect your privacy
+Current MSC 1915 allow for an escape route by sending some specific status codes. The endpoint can therefore be intercepted in the reverse proxy and made to return such value without ever hitting mxisd.
+
+Example with a nginx snippet configuration:
+```nginx
+server {
+	# Rest of config...
+
+	location /_matrix/identity/api/v1/unbind {
+		return 404;
+	}
+
+	# Rest of config...
+}
+```
+
 ### What can you do to help?
 We have opened [an issue on the synapse repo](https://github.com/matrix-org/synapse/issues/4540) and we would appreciate if you could show your support if privacy is important to you and do not want your private data to just be broadcast randomly.
 
