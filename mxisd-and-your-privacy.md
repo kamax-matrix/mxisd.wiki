@@ -17,7 +17,7 @@ Recently, GDPR or similar legislation finally took a stance from an end-user pri
 ## Choices are never easy
 We also made hard choices, clearly **preferring privacy over convenience** by:
 - [Not including the Matrix.org servers by default](https://github.com/kamax-matrix/mxisd/issues/76) in 3PID searches, giving once again **choice and explicit consent** from administrators on behalf of their users, while remaining compliant with the spec.
-- [Making Federation opt-in](10f9126c) instead of opt-out by not trying to probe HTTP endpoints if a SRV record is not present.
+- [Making Federation opt-in](https://github.com/kamax-matrix/mxisd/commit/10f9126c) instead of opt-out by not trying to probe HTTP endpoints if a SRV record is not present.
 
 ## Improving your privacy, one commit at the time
 We will keep working on improving how we **safeguard** your privacy and your Private Identifiable data by:
