@@ -1,5 +1,7 @@
 # mxisd and your privacy
 
+**NOTE:** This page is out of date in some areas, especially regarding MSCs.
+
 ## A bit of history
 Back in 2016, while we were evaluating Matrix use for orgs/corps environments, we saw three big issues:
 - An IS spec not aligned with the typical needs of our users.
@@ -61,7 +63,7 @@ Example with a nginx snippet configuration:
 server {
 	# Rest of config...
 
-	location /_matrix/identity/api/v1/unbind {
+	location /_matrix/identity/api/v1/3pid/unbind {
 		return 404;
 	}
 
